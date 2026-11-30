@@ -2,6 +2,17 @@ import { useEffect, useState } from "react";
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "../firebase/config";
 import Item from "../components/Item";
+import { Container, Row, Col } from "react-bootstrap";
+import { Helmet } from "react-helmet-async";
+import styled from "styled-components";
+import { FaSearch, FaFilter } from "react-icons/fa";
+
+const TituloCatalogo = styled.h2`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+`;
 
 const PRODUCTOS_POR_PAGINA = 3;
 
@@ -47,10 +58,10 @@ function ItemListContainer() {
 
   // Categorías disponibles
   const categorias = [
-    ...new Set(
-      productos.map((producto) => producto.categoria)
-    ),
-  ].filter(Boolean).sort();
+    ...new Set(productos.map((producto) => producto.categoria)),
+  ]
+    .filter(Boolean)
+    .sort();
 
   // Búsqueda y filtrado
   const productosFiltrados = productos.filter((producto) => {
@@ -68,14 +79,14 @@ function ItemListContainer() {
 
   // Paginación
   const totalPaginas = Math.ceil(
-    productosFiltrados.length / PRODUCTOS_POR_PAGINA
+    productosFiltrados.length / PRODUCTOS_POR_PAGINA,
   );
 
   const inicio = (pagina - 1) * PRODUCTOS_POR_PAGINA;
 
   const productosVisibles = productosFiltrados.slice(
     inicio,
-    inicio + PRODUCTOS_POR_PAGINA
+    inicio + PRODUCTOS_POR_PAGINA,
   );
 
   const limpiarFiltros = () => {
@@ -99,15 +110,21 @@ function ItemListContainer() {
 
   return (
     <section className="catalogo">
-      <h2>🌸 Nuestros productos</h2>
+      <Helmet>
+        <title>Productos | Papel & Sueños</title>
+        <meta
+          name="description"
+          content="Descubrí nuestra colección de cuadernos, agendas, lapiceras y accesorios de papelería creativa."
+        />
+      </Helmet>
 
+      <TituloCatalogo>🌸 Nuestros productos</TituloCatalogo>
       <p>Descubrí nuestra colección de papelería creativa.</p>
 
       <div className="catalogo-filtros">
-
         <div className="filtro-campo">
           <label htmlFor="buscar-producto">
-            Buscar productos
+            <FaSearch aria-hidden="true" /> Buscar productos
           </label>
 
           <input
@@ -124,9 +141,8 @@ function ItemListContainer() {
 
         <div className="filtro-campo">
           <label htmlFor="filtro-categoria">
-            Categoría
+            <FaFilter aria-hidden="true" /> Categoría
           </label>
-
           <select
             id="filtro-categoria"
             value={categoria}
@@ -152,7 +168,6 @@ function ItemListContainer() {
         >
           Limpiar filtros
         </button>
-
       </div>
 
       <p className="catalogo-resultados" aria-live="polite">
@@ -175,14 +190,21 @@ function ItemListContainer() {
           </button>
         </div>
       ) : (
-        <div className="lista-productos">
-          {productosVisibles.map((producto) => (
-            <Item
-              key={producto.firestoreId}
-              producto={producto}
-            />
-          ))}
-        </div>
+        <Container fluid className="px-0">
+          <Row className="g-4 justify-content-center">
+            {productosVisibles.map((producto) => (
+              <Col
+                key={producto.firestoreId}
+                xs={12}
+                sm={6}
+                lg={4}
+                className="d-flex flex-column"
+              >
+                <Item producto={producto} />
+              </Col>
+            ))}
+          </Row>
+        </Container>
       )}
 
       {totalPaginas > 1 && (
@@ -198,21 +220,20 @@ function ItemListContainer() {
             ← Anterior
           </button>
 
-          {Array.from(
-            { length: totalPaginas },
-            (_, indice) => indice + 1
-          ).map((numero) => (
-            <button
-              type="button"
-              key={numero}
-              className={pagina === numero ? "pagina-activa" : ""}
-              aria-current={pagina === numero ? "page" : undefined}
-              aria-label={`Página ${numero}`}
-              onClick={() => setPagina(numero)}
-            >
-              {numero}
-            </button>
-          ))}
+          {Array.from({ length: totalPaginas }, (_, indice) => indice + 1).map(
+            (numero) => (
+              <button
+                type="button"
+                key={numero}
+                className={pagina === numero ? "pagina-activa" : ""}
+                aria-current={pagina === numero ? "page" : undefined}
+                aria-label={`Página ${numero}`}
+                onClick={() => setPagina(numero)}
+              >
+                {numero}
+              </button>
+            ),
+          )}
 
           <button
             type="button"
