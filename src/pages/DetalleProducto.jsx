@@ -1,6 +1,8 @@
 
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import { doc, getDoc } from "firebase/firestore";
+import { db } from "../firebase/config";
 import ItemCount from "../components/ItemCount";
 
 function DetalleProducto() {
@@ -11,35 +13,53 @@ function DetalleProducto() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch("/productos.json")
-      .then((respuesta) => {
-        if (!respuesta.ok) {
-          throw new Error("No se pudieron cargar los productos");
+    let activo = true;
+
+    const cargarProducto = async () => {
+      setCargando(true);
+      setError("");
+      setProducto(null);
+
+      try {
+        const referencia = doc(db, "productos", id);
+        const resultado = await getDoc(referencia);
+
+        if (!activo) return;
+
+        if (resultado.exists()) {
+          setProducto({
+            ...resultado.data(),
+            firestoreId: resultado.id,
+          });
+        } else {
+          setProducto(null);
         }
+      } catch (error) {
+        console.error("Error al cargar producto:", error);
 
-        return respuesta.json();
-      })
-      .then((datos) => {
-        const encontrado = datos.find(
-          (item) => String(item.id) === id
-        );
+        if (activo) {
+          setError("No se pudo cargar el producto.");
+        }
+      } finally {
+        if (activo) {
+          setCargando(false);
+        }
+      }
+    };
 
-        setProducto(encontrado || null);
-      })
-      .catch((error) => {
-        setError(error.message);
-      })
-      .finally(() => {
-        setCargando(false);
-      });
+    cargarProducto();
+
+    return () => {
+      activo = false;
+    };
   }, [id]);
 
   if (cargando) {
-    return <p>Cargando producto... 🌸</p>;
+    return <p role="status">Cargando producto... 🌸</p>;
   }
 
   if (error) {
-    return <p>{error}</p>;
+    return <p role="alert">{error}</p>;
   }
 
   if (!producto) {
@@ -62,6 +82,7 @@ function DetalleProducto() {
       </h3>
 
       <p>Stock disponible: {producto.stock}</p>
+
       <ItemCount producto={producto} />
     </section>
   );

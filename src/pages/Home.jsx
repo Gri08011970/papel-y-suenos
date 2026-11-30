@@ -1,5 +1,10 @@
 
+
+import { useNavigate } from "react-router-dom";
+
 function Home() {
+  const navigate = useNavigate();
+
   return (
     <main className="bienvenida">
       <h2>Bienvenidos a nuestra librería online</h2>
@@ -11,7 +16,12 @@ function Home() {
         agendas y artículos de papelería.
       </p>
 
-      <button>Ver productos</button>
+      <button
+        type="button"
+        onClick={() => navigate("/productos")}
+      >
+        Ver productos
+      </button>
     </main>
   );
 }

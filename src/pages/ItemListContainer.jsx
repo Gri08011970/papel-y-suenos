@@ -1,4 +1,7 @@
+
 import { useEffect, useState } from "react";
+import { collection, getDocs } from "firebase/firestore";
+import { db } from "../firebase/config";
 import Item from "../components/Item";
 
 function ItemListContainer() {
@@ -7,31 +10,34 @@ function ItemListContainer() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch("/productos.json")
-      .then((respuesta) => {
-        if (!respuesta.ok) {
-          throw new Error("No se pudieron cargar los productos");
-        }
+    const cargarProductos = async () => {
+      try {
+        const referencia = collection(db, "productos");
+        const resultado = await getDocs(referencia);
 
-        return respuesta.json();
-      })
-      .then((datos) => {
+        const datos = resultado.docs.map((documento) => ({
+          ...documento.data(),
+          firestoreId: documento.id,
+        }));
+
         setProductos(datos);
-      })
-      .catch((error) => {
-        setError(error.message);
-      })
-      .finally(() => {
+      } catch (error) {
+        console.error("Error al cargar productos:", error);
+        setError("No se pudieron cargar los productos.");
+      } finally {
         setCargando(false);
-      });
+      }
+    };
+
+    cargarProductos();
   }, []);
 
   if (cargando) {
-    return <p>Cargando productos... 🌸</p>;
+    return <p role="status">Cargando productos... 🌸</p>;
   }
 
   if (error) {
-    return <p>{error}</p>;
+    return <p role="alert">{error}</p>;
   }
 
   return (
@@ -42,7 +48,7 @@ function ItemListContainer() {
 
       <div className="lista-productos">
         {productos.map((producto) => (
-          <Item key={producto.id} producto={producto} />
+          <Item key={producto.firestoreId} producto={producto} />
         ))}
       </div>
     </section>
