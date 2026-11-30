@@ -1,0 +1,1 @@
+export const ADMIN_UID = "7v1LEHPFM6Uim1u0vf5jEQXmGpf2";
