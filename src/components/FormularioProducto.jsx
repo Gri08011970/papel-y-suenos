@@ -8,6 +8,7 @@ const valoresIniciales = {
   categoria: "",
   imagen: "",
   stock: "",
+  oferta: false,
 };
 
 const categorias = [
@@ -33,6 +34,7 @@ const [datos, setDatos] = useState(() =>
         categoria: producto.categoria,
         imagen: producto.imagen,
         stock: producto.stock,
+        oferta: producto.oferta === true,
       }
     : { ...valoresIniciales }
 );
@@ -42,11 +44,11 @@ const [guardando, setGuardando] = useState(false);
 
 
   const handleChange = (e) => {
-    const { name, value } = e.target;
+    const { name, value, type, checked } = e.target;
 
     setDatos((anteriores) => ({
       ...anteriores,
-      [name]: value,
+      [name]: type === "checkbox" ? checked : value,
     }));
   };
 
@@ -105,6 +107,7 @@ const [guardando, setGuardando] = useState(false);
         categoria: datos.categoria,
         imagen,
         stock,
+        oferta: datos.oferta,
       });
     } catch (error) {
       console.error(error);
@@ -254,6 +257,11 @@ const [guardando, setGuardando] = useState(false);
             />
           </div>
         )}
+
+        <label htmlFor="producto-oferta" style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+          <input id="producto-oferta" name="oferta" type="checkbox" checked={datos.oferta} onChange={handleChange} style={{ width: "auto" }} />
+          Mostrar en ofertas especiales
+        </label>
 
         {error && (
           <p className="auth-error" role="alert">

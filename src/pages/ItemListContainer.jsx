@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { collection, getDocs } from "firebase/firestore";
+import { collection, getDocs, query, where } from "firebase/firestore";
 import { db } from "../firebase/config";
 import Item from "../components/Item";
 import { Container, Row, Col } from "react-bootstrap";
@@ -24,7 +24,7 @@ function normalizarTexto(texto) {
     .trim();
 }
 
-function ItemListContainer() {
+function ItemListContainer({ soloOfertas = false }) {
   const [productos, setProductos] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
@@ -37,11 +37,12 @@ function ItemListContainer() {
     const cargarProductos = async () => {
       try {
         const referencia = collection(db, "productos");
-        const resultado = await getDocs(referencia);
+        const resultado = await getDocs(soloOfertas ? query(referencia, where("oferta", "==", true)) : referencia);
 
         const datos = resultado.docs.map((documento) => ({
           ...documento.data(),
           firestoreId: documento.id,
+          id: documento.id,
         }));
 
         setProductos(datos);
@@ -54,7 +55,7 @@ function ItemListContainer() {
     };
 
     cargarProductos();
-  }, []);
+  }, [soloOfertas]);
 
   // Categorías disponibles
   const categorias = [
@@ -110,12 +111,12 @@ function ItemListContainer() {
 
   return (
     <section className="catalogo">
-      <SEO
+      {!soloOfertas && <SEO
   titulo="Productos"
   descripcion="Descubrí nuestra colección de cuadernos, agendas, lapiceras y accesorios de papelería creativa."
-/>
+/>}
 
-      <TituloCatalogo>🌸 Nuestros productos</TituloCatalogo>
+      <TituloCatalogo>{soloOfertas ? "🌸 Ofertas especiales" : "🌸 Nuestros productos"}</TituloCatalogo>
       <p>Descubrí nuestra colección de papelería creativa.</p>
 
       <div className="catalogo-filtros">
@@ -180,10 +181,10 @@ function ItemListContainer() {
 
           <h3>No encontramos productos</h3>
 
-          <p>Probá con otra búsqueda o categoría.</p>
+          <p>{soloOfertas && productos.length === 0 ? "Pronto tendremos nuevas ofertas." : "Probá con otra búsqueda o categoría."}</p>
 
           <button type="button" onClick={limpiarFiltros}>
-            Ver todos los productos
+            Limpiar filtros
           </button>
         </div>
       ) : (
