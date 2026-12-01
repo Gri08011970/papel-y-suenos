@@ -26,9 +26,10 @@ function NavBar() {
             </Link>
 
             {esAdmin && (
-              <Link to="/admin">
-                ⚙️ Administración
-              </Link>
+              <>
+                <Link to="/admin">⚙️ Administración</Link>
+                <Link to="/admin/cupones">🎟️ Cupones</Link>
+              </>
             )}
           </>
         ) : (

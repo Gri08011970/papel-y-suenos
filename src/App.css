@@ -906,3 +906,24 @@
     padding: 8px 12px;
   }
 }
+/* Gestión de cupones — Papel & Sueños */
+.gestion-cupones { max-width: 1100px; margin: 0 auto; padding: 36px 20px; text-align: center; }
+.gestion-cupones h2, .gestion-cupones h3 { color: #8D7774; }
+.cupon-form { max-width: 520px; margin: 24px auto 36px; padding: 24px; display: flex; flex-direction: column; gap: 12px; text-align: left; background: white; border: 1px solid #E8B9B6; border-radius: 18px; }
+.cupon-form h3 { margin: 0 0 8px; }
+.cupon-form input { width: 100%; padding: 12px; border: 1px solid #D9C5B5; border-radius: 10px; font: inherit; color: #514747; }
+.cupon-form button { margin-top: 8px; }
+.cupon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; }
+.cupon-ticket { background: #e1ebdc; border: 1px solid #b5c9b0; border-radius: 16px; padding: 18px; color: #514747; box-shadow: 0 4px 12px #5147470d; }
+.cupon-ticket:nth-child(3n+2) { background: #f3dfdc; border-color: #E8B9B6; }
+.cupon-ticket:nth-child(3n+3) { background: #F6E9DF; border-color: #D9C5B5; }
+.cupon-cuerpo { display: flex; align-items: center; text-align: left; gap: 12px; }
+.cupon-datos { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.cupon-datos h4 { margin: 8px 0; font-size: 1.15rem; }
+.cupon-porcentaje { border-left: 2px dashed #bca9a0; padding-left: 14px; display: flex; flex-direction: column; align-items: center; }
+.cupon-porcentaje strong { font-size: 1.8rem; }
+.cupon-porcentaje small { font-size: .65rem; }
+.cupon-eliminar { display: block; margin: 16px 0 0 auto; background: #f5e4e1; color: #803d3d; padding: 8px 12px; font-size: .85rem; }
+.cupon-eliminar:hover { background: #E8B9B6; }
+.gestion-cupones button:disabled { opacity: .5; cursor: not-allowed; }
+.navbar { flex-wrap: wrap; }

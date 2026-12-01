@@ -14,6 +14,8 @@ import Registro from "./pages/Registro";
 import Perfil from "./pages/Perfil";
 import AdminProductos from "./pages/AdminProductos";
 
+import GestionCupones from "./pages/GestionCupones";
+
 import "./App.css";
 
 function App() {
@@ -66,6 +68,9 @@ function App() {
           }
         />
 
+        <Route path="admin/cupones" element={
+          <RutaAdmin><GestionCupones /></RutaAdmin>
+        } />
       </Route>
     </Routes>
   );
