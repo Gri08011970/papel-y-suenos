@@ -13,8 +13,8 @@ import Login from "./pages/Login";
 import Registro from "./pages/Registro";
 import Perfil from "./pages/Perfil";
 import AdminProductos from "./pages/AdminProductos";
-
 import GestionCupones from "./pages/GestionCupones";
+import Nosotros from "./pages/Nosotros";
 
 import "./App.css";
 
@@ -22,7 +22,6 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<Layout />}>
-
         <Route index element={<Home />} />
 
         <Route
@@ -33,6 +32,11 @@ function App() {
         <Route
           path="producto/:id"
           element={<DetalleProducto />}
+        />
+
+        <Route
+          path="nosotros"
+          element={<Nosotros />}
         />
 
         <Route
@@ -68,9 +72,14 @@ function App() {
           }
         />
 
-        <Route path="admin/cupones" element={
-          <RutaAdmin><GestionCupones /></RutaAdmin>
-        } />
+        <Route
+          path="admin/cupones"
+          element={
+            <RutaAdmin>
+              <GestionCupones />
+            </RutaAdmin>
+          }
+        />
       </Route>
     </Routes>
   );

@@ -1,5 +1,4 @@
 
-
 import { Link } from "react-router-dom";
 import CartWidget from "./CartWidget";
 import { useAuth } from "../context/useAuth";
@@ -9,10 +8,11 @@ function NavBar() {
 
   return (
     <nav className="navbar" aria-label="Navegación principal">
-
       <Link to="/">Inicio</Link>
 
       <Link to="/productos">Productos</Link>
+
+      <Link to="/nosotros">Nosotros</Link>
 
       <Link to="/carrito">
         <CartWidget />
@@ -27,8 +27,13 @@ function NavBar() {
 
             {esAdmin && (
               <>
-                <Link to="/admin">⚙️ Administración</Link>
-                <Link to="/admin/cupones">🎟️ Cupones</Link>
+                <Link to="/admin">
+                  ⚙️ Administración
+                </Link>
+
+                <Link to="/admin/cupones">
+                  🎟️ Cupones
+                </Link>
               </>
             )}
           </>
@@ -44,7 +49,6 @@ function NavBar() {
           </>
         )
       )}
-
     </nav>
   );
 }

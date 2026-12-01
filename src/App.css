@@ -927,3 +927,149 @@
 .cupon-eliminar:hover { background: #E8B9B6; }
 .gestion-cupones button:disabled { opacity: .5; cursor: not-allowed; }
 .navbar { flex-wrap: wrap; }
+
+/* ========================================
+   NOSOTROS - NUESTRO EQUIPO
+======================================== */
+
+.nosotros {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 45px 20px;
+  text-align: center;
+}
+
+.nosotros-presentacion {
+  max-width: 760px;
+  margin: 0 auto 45px;
+}
+
+.nosotros-flor {
+  font-size: 42px;
+}
+
+.nosotros-presentacion h1 {
+  color: #89766c;
+  font-size: clamp(28px, 4vw, 36px);
+  margin: 15px 0;
+}
+
+.nosotros-presentacion h2 {
+  color: #789176;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.nosotros-presentacion p {
+  line-height: 1.8;
+  color: #6d6059;
+}
+
+.nosotros-titulo {
+  color: #89766c;
+  margin-bottom: 10px;
+}
+
+.nosotros-subtitulo {
+  color: #756760;
+  margin-bottom: 35px;
+}
+
+.nosotros-tarjeta {
+  background: #fff;
+  border: 1px solid #e5c8c6;
+  border-radius: 18px;
+  padding: 30px 24px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 5px 18px rgba(137, 118, 108, 0.07);
+  transition: transform 0.25s ease;
+}
+
+.nosotros-tarjeta:hover {
+  transform: translateY(-5px);
+}
+
+.nosotros-avatar {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  color: #89766c;
+  background: #e1ebdc;
+  margin-bottom: 20px;
+}
+
+.avatar-1 {
+  background: #e1ebdc;
+}
+
+.avatar-2 {
+  background: #f2ddda;
+}
+
+.avatar-3 {
+  background: #f2e5d7;
+}
+
+.nosotros-tarjeta h3 {
+  color: #89766c;
+  margin: 5px 0 12px;
+}
+
+.nosotros-rol {
+  background: #f5ece6;
+  color: #685950;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+.nosotros-tarjeta p {
+  color: #6d6059;
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 22px 0;
+  flex-grow: 1;
+}
+
+.nosotros-firma {
+  width: 100%;
+  border-top: 1px solid #eadbd3;
+  padding-top: 18px;
+  color: #89766c;
+  font-size: 13px;
+}
+
+.nosotros-cierre {
+  margin-top: 45px;
+  color: #89766c;
+  font-style: italic;
+  font-size: 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nosotros-tarjeta {
+    transition: none;
+  }
+
+  .nosotros-tarjeta:hover {
+    transform: none;
+  }
+}
+.footer-enlace {
+  display: inline-block;
+  color: #526b50;
+  font-weight: 600;
+  text-decoration: none;
+  margin: 12px 0 20px;
+}
+
+.footer-enlace:hover {
+  text-decoration: underline;
+}
