@@ -1,6 +1,4 @@
-
-
-import { createContext, useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 import {
   createUserWithEmailAndPassword,
@@ -11,8 +9,7 @@ import {
 
 import { auth } from "../firebase/config";
 import { ADMIN_UID } from "../firebase/admin";
-
-const AuthContext = createContext(null);
+import { AuthContext } from "./AuthContexto";
 
 export function AuthProvider({ children }) {
   const [usuario, setUsuario] = useState(null);
@@ -71,16 +68,4 @@ export function AuthProvider({ children }) {
       {children}
     </AuthContext.Provider>
   );
-}
-
-export function useAuth() {
-  const contexto = useContext(AuthContext);
-
-  if (!contexto) {
-    throw new Error(
-      "useAuth debe utilizarse dentro de AuthProvider"
-    );
-  }
-
-  return contexto;
 }

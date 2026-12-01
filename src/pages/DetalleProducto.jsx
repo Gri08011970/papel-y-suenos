@@ -1,9 +1,9 @@
-
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { doc, getDoc } from "firebase/firestore";
 import { db } from "../firebase/config";
 import ItemCount from "../components/ItemCount";
+import SEO from "../components/SEO";
 
 function DetalleProducto() {
   const { id } = useParams();
@@ -55,31 +55,55 @@ function DetalleProducto() {
   }, [id]);
 
   if (cargando) {
-    return <p role="status">Cargando producto... 🌸</p>;
+    return (
+      <>
+        <SEO
+          titulo="Cargando producto"
+          descripcion="Consultando nuestro catálogo."
+          privado
+        />
+        <p role="status">Cargando producto... 🌸</p>
+      </>
+    );
   }
 
   if (error) {
-    return <p role="alert">{error}</p>;
+    return (
+      <>
+        <SEO
+          titulo="Error"
+          descripcion="No se pudo cargar el producto."
+          privado
+        />
+        <p role="alert">{error}</p>
+      </>
+    );
   }
 
   if (!producto) {
-    return <p>Producto no encontrado.</p>;
+    return (
+      <>
+        <SEO
+          titulo="Producto no encontrado"
+          descripcion="El producto solicitado no está disponible."
+          privado
+        />
+        <p>Producto no encontrado.</p>
+      </>
+    );
   }
 
   return (
     <section className="detalle-producto">
+      <SEO titulo={producto.nombre} descripcion={producto.descripcion} />
+
       <h2>🌸 {producto.nombre}</h2>
 
-      <img
-        src={producto.imagen}
-        alt={producto.nombre}
-      />
+      <img src={producto.imagen} alt={producto.nombre} />
 
       <p>{producto.descripcion}</p>
 
-      <h3>
-        ${producto.precio.toLocaleString("es-AR")}
-      </h3>
+      <h3>${producto.precio.toLocaleString("es-AR")}</h3>
 
       <p>Stock disponible: {producto.stock}</p>
 
@@ -89,4 +113,3 @@ function DetalleProducto() {
 }
 
 export default DetalleProducto;
-

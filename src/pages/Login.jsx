@@ -1,7 +1,7 @@
-
+import SEO from "../components/SEO";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/useAuth";
 
 function Login() {
   const { iniciarSesion } = useAuth();
@@ -37,6 +37,11 @@ function Login() {
 
   return (
     <section className="auth-contenedor">
+      <SEO
+        titulo="Iniciar sesión"
+        descripcion="Ingresá a tu cuenta de Papel & Sueños."
+        privado
+      />
       <div className="auth-tarjeta">
         <span className="auth-icono" aria-hidden="true">🌸</span>
 
@@ -96,3 +101,4 @@ function Login() {
 }
 
 export default Login;
+

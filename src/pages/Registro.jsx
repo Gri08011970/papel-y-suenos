@@ -1,7 +1,7 @@
-
+import SEO from "../components/SEO";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/useAuth";
 
 function Registro() {
   const { registrar } = useAuth();
@@ -53,6 +53,11 @@ function Registro() {
 
   return (
     <section className="auth-contenedor">
+      <SEO
+        titulo="Crear cuenta"
+        descripcion="Registrate en Papel & Sueños."
+        privado
+      />
       <div className="auth-tarjeta">
         <span className="auth-icono" aria-hidden="true">📚</span>
 
@@ -127,3 +132,4 @@ function Registro() {
 }
 
 export default Registro;
+

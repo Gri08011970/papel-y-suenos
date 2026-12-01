@@ -2,7 +2,7 @@
 
 import { Link } from "react-router-dom";
 import CartWidget from "./CartWidget";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/useAuth";
 
 function NavBar() {
   const { usuario, cargandoAuth, esAdmin } = useAuth();

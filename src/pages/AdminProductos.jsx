@@ -1,4 +1,4 @@
-
+import SEO from "../components/SEO";
 import { useEffect, useState } from "react";
 
 import FormularioProducto from "../components/FormularioProducto";
@@ -151,6 +151,7 @@ function AdminProductos() {
   if (cargando) {
     return (
       <div className="admin-cargando" role="status">
+        <SEO titulo="Administración" descripcion="Gestioná el catálogo de Papel & Sueños." privado />
         <div className="admin-spinner" />
         <p>Cargando productos... 🌸</p>
       </div>
@@ -159,6 +160,11 @@ function AdminProductos() {
 
   return (
     <section className="admin-contenedor">
+      <SEO
+        titulo="Administración"
+        descripcion="Gestioná el catálogo de Papel & Sueños."
+        privado
+      />
 
       <header className="admin-encabezado">
         <h2>⚙️ Administración</h2>
@@ -190,19 +196,19 @@ function AdminProductos() {
           <div className="admin-estadisticas">
 
             <div className="admin-indicador">
-              <span>📚</span>
+              <span aria-hidden="true">📚</span>
               <strong>{productos.length}</strong>
               <p>Productos</p>
             </div>
 
             <div className="admin-indicador">
-              <span>🌸</span>
+              <span aria-hidden="true">🌸</span>
               <strong>{totalCategorias}</strong>
               <p>Categorías</p>
             </div>
 
             <div className="admin-indicador">
-              <span>📦</span>
+              <span aria-hidden="true">📦</span>
               <strong>{totalStock}</strong>
               <p>Unidades en stock</p>
             </div>
@@ -324,6 +330,7 @@ function AdminProductos() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="titulo-eliminar"
+            aria-describedby="descripcion-eliminar"
           >
 
             <span className="auth-icono" aria-hidden="true">
@@ -338,7 +345,7 @@ function AdminProductos() {
 
             <strong>{productoEliminar.nombre}</strong>
 
-            <p>Esta acción no se puede deshacer.</p>
+            <p id="descripcion-eliminar">Esta acción no se puede deshacer.</p>
 
             <div className="admin-modal-acciones">
 
@@ -372,3 +379,4 @@ function AdminProductos() {
 }
 
 export default AdminProductos;
+

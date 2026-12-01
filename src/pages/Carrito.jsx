@@ -1,5 +1,6 @@
 import { useContext } from "react";
 import { CartContext } from "../context/CarritoContexto";
+import SEO from "../components/SEO";
 
 function Carrito() {
   const { carrito, removeFromCart, cambiarCantidad, clearCart } =
@@ -11,6 +12,12 @@ function Carrito() {
 
   return (
     <section className="carrito">
+      <SEO
+        titulo="Mi carrito"
+        descripcion="Revisá los productos seleccionados y el total de tu compra."
+        privado
+      />
+
       <h2>🛒 Tu carrito de compras</h2>
 
       {carrito.length === 0 ? (
@@ -33,6 +40,7 @@ function Carrito() {
 
                   <button
                     type="button"
+                    aria-label={`Disminuir cantidad de ${producto.nombre}`}
                     onClick={() => cambiarCantidad(producto.id, -1)}
                     disabled={producto.cantidad <= 1}
                   >
@@ -43,6 +51,7 @@ function Carrito() {
 
                   <button
                     type="button"
+                    aria-label={`Aumentar cantidad de ${producto.nombre}`}
                     onClick={() => cambiarCantidad(producto.id, 1)}
                     disabled={producto.cantidad >= producto.stock}
                   >

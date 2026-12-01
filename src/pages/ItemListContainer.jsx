@@ -3,7 +3,7 @@ import { collection, getDocs } from "firebase/firestore";
 import { db } from "../firebase/config";
 import Item from "../components/Item";
 import { Container, Row, Col } from "react-bootstrap";
-import { Helmet } from "react-helmet-async";
+import SEO from "../components/SEO";
 import styled from "styled-components";
 import { FaSearch, FaFilter } from "react-icons/fa";
 
@@ -110,13 +110,10 @@ function ItemListContainer() {
 
   return (
     <section className="catalogo">
-      <Helmet>
-        <title>Productos | Papel & Sueños</title>
-        <meta
-          name="description"
-          content="Descubrí nuestra colección de cuadernos, agendas, lapiceras y accesorios de papelería creativa."
-        />
-      </Helmet>
+      <SEO
+  titulo="Productos"
+  descripcion="Descubrí nuestra colección de cuadernos, agendas, lapiceras y accesorios de papelería creativa."
+/>
 
       <TituloCatalogo>🌸 Nuestros productos</TituloCatalogo>
       <p>Descubrí nuestra colección de papelería creativa.</p>
